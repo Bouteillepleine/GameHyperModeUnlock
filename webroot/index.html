@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game HyperMode Unlock</title>
+<style>
+:root {
+  --bg: #f4f5f7; --card: #ffffff; --fg: #15171a; --dim: #626873; --line: #e2e4e8;
+  --acc: #2f6fde; --ok: #1f9d55; --warn: #c27c0e; --bad: #d13f3f;
+}
+:root[data-theme=dark] { --bg: #0f1012; --card: #1b1d21; --fg: #eceef1; --dim: #9aa1ab; --line: #2b2e34; --acc: #6d9cf2; --ok: #3ec27a; --warn: #e0a040; --bad: #ef6b6b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg: #0f1012; --card: #1b1d21; --fg: #eceef1; --dim: #9aa1ab; --line: #2b2e34; --acc: #6d9cf2; --ok: #3ec27a; --warn: #e0a040; --bad: #ef6b6b; } }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: max(16px, env(safe-area-inset-top)) 14px 32px;
+  -webkit-tap-highlight-color: transparent;
+}
+header { display: flex; align-items: flex-start; justify-content: space-between; }
+h1 { font-size: 22px; margin: 4px 4px 2px; }
+.sub { color: var(--dim); margin: 0 4px 12px; font-size: 13px; }
+#theme { width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%; background: var(--card); color: var(--fg); display: grid; place-items: center; }
+#theme svg { width: 20px; height: 20px; }
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; background: var(--card); border-radius: 14px; }
+.tabs button { flex: 1; margin: 0; padding: 8px 4px; border-radius: 10px; background: transparent; color: var(--dim); font-size: 13.5px; }
+.tabs button.on { background: var(--acc); color: #fff; }
+section { display: none; } section.on { display: block; }
+.card { background: var(--card); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin: 0 0 8px; font-weight: 600; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.row .t { min-width: 0; }
+.row .n { font-weight: 500; overflow-wrap: anywhere; }
+.row .d { color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+.v { font-variant-numeric: tabular-nums; text-align: right; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.sw { position: relative; flex: none; width: 46px; height: 28px; }
+.sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+.sw span { position: absolute; inset: 0; background: var(--line); border-radius: 14px; transition: .15s; }
+.sw span::before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.sw input:checked + span { background: var(--acc); }
+.sw input:checked + span::before { transform: translateX(18px); }
+.sw input:disabled + span { opacity: .5; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+label.f { display: block; font-size: 12.5px; color: var(--dim); }
+select, input[type=number] {
+  width: 100%; margin-top: 4px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); font: inherit; font-variant-numeric: tabular-nums;
+}
+button {
+  width: 100%; border: 0; border-radius: 12px; padding: 11px; font: inherit; font-weight: 600;
+  background: var(--acc); color: #fff; margin-top: 10px;
+}
+button.sec { background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+button:active { opacity: .8; }
+.banner { display: none; background: var(--warn); color: #fff; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-weight: 500; }
+.banner.on { display: block; }
+.freq { display: grid; grid-template-columns: auto 1fr 1fr; gap: 2px 12px; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.freq .h { color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Game HyperMode Unlock</h1><p class="sub" id="ver">…</p></div>
+  <button id="theme" aria-label="Theme"></button>
+</header>
+
+<nav class="tabs">
+  <button data-tab="status">Status</button>
+  <button data-tab="flags">Flags</button>
+  <button data-tab="speed">Speedup</button>
+  <button data-tab="adv">Advanced</button>
+</nav>
+
+<div class="banner" id="reboot">Reboot to apply flag changes</div>
+
+<section id="status">
+<div class="card">
+  <h2>Status</h2>
+  <div class="row"><div class="t"><div class="n">Service</div></div><div class="v" id="svc">…</div></div>
+  <div class="row"><div class="t"><div class="n">Flags served by</div></div><div class="v" id="mode">…</div></div>
+  <div class="row">
+    <div class="t"><div class="n">AI Boost</div><div class="d">Same switch as in Settings. Boosts games while you play</div></div>
+    <label class="sw"><input type="checkbox" id="master"><span></span></label>
+  </div>
+  <button class="sec" id="open">Open AI Boost settings</button>
+</div>
+
+<div class="card">
+  <h2>Frequency floors (live)</h2>
+  <div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="flags">
+<div class="card">
+  <h2>Feature flags</h2>
+  <div id="flagList"></div>
+</div>
+</section>
+
+<section id="speed">
+<div class="card">
+  <h2>Intro video speedup</h2>
+  <div class="row">
+    <div class="t"><div class="n">Fast-forward game intros</div><div class="d">On a game's cold start, MediaPlayer videos play faster. Applies at once.</div></div>
+    <label class="sw"><input type="checkbox" id="cs"><span></span></label>
+  </div>
+  <div class="grid">
+    <label class="f">Speed
+      <select id="csSpeed"><option>1.5</option><option>2.0</option><option>3.0</option><option>4.0</option></select>
+    </label>
+    <label class="f">Duration (s)
+      <input type="number" id="csDur" min="1" max="60" step="1">
+    </label>
+  </div>
+  <button id="csSave">Save</button>
+</div>
+</section>
+
+<section id="adv">
+<div class="card">
+  <h2>Advanced</h2>
+  <div class="row">
+    <div class="t"><div class="n">Force bind mount</div><div class="d">Use bind + SUSFS hiding even when NoMount is active. Reboot to apply.</div></div>
+    <label class="sw"><input type="checkbox" id="fb"><span></span></label>
+  </div>
+  <div class="row"><div class="t"><div class="n">Hidden from apps</div><div class="d" id="umD"></div></div><div class="v" id="um">…</div></div>
+</div>
+</section>
+
+<script>
+const M = "/data/adb/modules/ai_boost";
+let seq = 0;
+
+function sh(cmd) {
+  return new Promise((resolve) => {
+    if (typeof ksu === "undefined") { resolve({ code: 1, out: "", err: "no ksu" }); return; }
+    const cb = "aib_cb_" + (++seq);
+    window[cb] = (code, out, err) => { delete window[cb]; resolve({ code, out: out || "", err: err || "" }); };
+    ksu.exec(cmd, "{}", cb);
+  });
+}
+function toast(m) { if (typeof ksu !== "undefined" && ksu.toast) ksu.toast(m); }
+function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+async function writeFile(path, text) {
+  const r = await sh(`echo '${b64(text)}' | base64 -d > '${path}.tmp' && chmod 0644 '${path}.tmp' && mv -f '${path}.tmp' '${path}'`);
+  return r.code === 0;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function mhz(khz) { const k = +khz; if (!k) return "0"; return k >= 1e6 ? (k / 1e6).toFixed(2) + " GHz" : Math.round(k / 1000) + " MHz"; }
+
+let conf = "";
+
+function parseConf(text) {
+  const items = []; let label = "";
+  for (const raw of text.split("\n")) {
+    const line = raw.replace(/\r$/, "");
+    const m = line.match(/^(#?)\s*((oplus|app):[A-Za-z0-9._]+)(=[a-z]+:[A-Za-z0-9._-]+)?\s*$/);
+    if (m) {
+      const old = items.find(i => i.key === m[2]);
+      if (old) { old.on = old.on || m[1] !== "#"; if (!old.label) old.label = label; }
+      else items.push({ on: m[1] !== "#", key: m[2], val: m[4] || "", label });
+      continue;
+    }
+    if (/^#?\s*coldstart:/.test(line)) { label = ""; continue; }
+    const c = line.match(/^#\s*(.+)$/);
+    if (c && !/kind:name/.test(c[1])) label = c[1]; else if (!line.trim()) label = "";
+  }
+  return items;
+}
+
+function renderFlags() {
+  const box = document.getElementById("flagList"); box.textContent = "";
+  for (const it of parseConf(conf)) {
+    const row = el("div", "row"), t = el("div", "t");
+    t.append(el("div", "n", it.key.split(":")[1].replace(/^(oplus\.software\.|com\.oplus\.)/, "")));
+    if (it.label) t.append(el("div", "d", it.label + (it.val ? " (" + it.val.slice(1) + ")" : "")));
+    const sw = el("label", "sw"), cb = el("input"); cb.type = "checkbox"; cb.checked = it.on;
+    cb.onchange = () => setFlag(it.key, cb.checked);
+    sw.append(cb, el("span")); row.append(t, sw); box.append(row);
+  }
+}
+
+async function setFlag(key, on) {
+  const esc = key.replace(/[.]/g, "\\.");
+  const re = new RegExp("^#?\\s*(" + esc + "(=\\S+)?)\\s*$", "gm");
+  conf = conf.replace(re, (m, k) => (on ? "" : "#") + k);
+  if (await writeFile(M + "/flags.conf", conf)) { document.getElementById("reboot").classList.add("on"); }
+  else toast("Could not save flags.conf");
+}
+
+function renderColdstart() {
+  const m = conf.match(/^(#?)\s*coldstart:([0-9.]+):([0-9]+)\s*$/m);
+  const on = !!m && m[1] !== "#";
+  const speed = m ? (+m[2]).toFixed(1) : "2.0";
+  const sel = document.getElementById("csSpeed");
+  if (![...sel.options].some(o => o.value === speed)) sel.append(new Option(speed));
+  sel.value = speed;
+  document.getElementById("cs").checked = on;
+  document.getElementById("csDur").value = m ? Math.round(+m[3] / 1000) : 8;
+}
+
+async function saveColdstart() {
+  const on = document.getElementById("cs").checked;
+  const speed = document.getElementById("csSpeed").value;
+  let dur = Math.round(+document.getElementById("csDur").value);
+  if (!(dur >= 1 && dur <= 60)) { toast("Duration: 1 to 60 s"); return; }
+  const line = (on ? "" : "#") + `coldstart:${speed}:${dur * 1000}`;
+  if (/^#?\s*coldstart:.*$/m.test(conf)) conf = conf.replace(/^#?\s*coldstart:.*$/m, line);
+  else conf = conf.replace(/\n*$/, "\n") + "# intro video fast-forward on game cold start, speed:ms (module shim)\n" + line + "\n";
+  if (!(await writeFile(M + "/flags.conf", conf))) { toast("Could not save"); return; }
+  await sh(`setsid sh ${M}/coldstart.sh </dev/null >/dev/null 2>&1 &`);
+  toast(on ? `Intro speedup ${speed}× for ${dur} s` : "Intro speedup off");
+}
+
+async function status() {
+  const r = await sh(`. ${M}/common.sh
+    echo "svc=$(service check oplushypermode 2>/dev/null | grep -q ': found' && echo 1 || echo 0)"
+    echo "master=$(settings get system oplus_hyper_mode_switch)"
+    P=$(oplus_host)
+    if grep -q -E 'gameeco|app-features' /proc/1/mountinfo; then echo mode=bind
+    elif [ -n "$P" ] && grep -q gamehyper "$P"; then echo mode=nomount
+    else echo mode=none; fi
+    echo "fb=$([ -f ${M}/force_bind ] && echo 1 || echo 0)"
+    echo "guard=$([ -f ${M}/.guard_tripped ] && echo 1 || echo 0)"
+    echo "ku=$(ksud feature get kernel_umount 2>/dev/null | sed -n 's/^Value: *//p')"
+    echo "ver=$(sed -n 's/^version=//p' ${M}/module.prop)"`);
+  const kv = {}; r.out.split("\n").forEach(l => { const i = l.indexOf("="); if (i > 0) kv[l.slice(0, i)] = l.slice(i + 1); });
+  document.getElementById("ver").textContent = (kv.ver || "") + (kv.guard === "1" ? " · boot guard tripped" : "");
+  const svc = document.getElementById("svc");
+  svc.textContent = kv.svc === "1" ? "Running" : "Not running"; svc.className = "v " + (kv.svc === "1" ? "ok" : "bad");
+  const mode = document.getElementById("mode");
+  mode.textContent = { bind: "Bind + SUSFS", nomount: "NoMount (hookless)", none: "Not served" }[kv.mode] || "?";
+  mode.className = "v " + (kv.mode === "none" ? "bad" : "ok");
+  document.getElementById("master").checked = kv.master === "1";
+  document.getElementById("fb").checked = kv.fb === "1";
+  const um = document.getElementById("um"), umD = document.getElementById("umD");
+  const u = kv.mode === "nomount" ? ["Yes", "ok", "NoMount edits the files in place, no mount to see"]
+    : kv.mode === "none" ? ["–", "", ""]
+    : kv.ku === "0" ? ["No", "bad", "KSU kernel umount is off, apps see the bind mounts"]
+    : ["Per app", "warn", "Only apps set to Umount modules in the KSU manager"];
+  um.textContent = u[0]; um.className = "v " + u[1]; umD.textContent = u[2];
+}
+
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function isDark() { return getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#0f1012"; }
+function setTheme(t) {
+  if (t) document.documentElement.dataset.theme = t;
+  document.getElementById("theme").innerHTML = isDark() ? SUN : MOON;
+}
+setTheme(store("aib.theme"));
+document.getElementById("theme").onclick = () => {
+  const t = isDark() ? "light" : "dark";
+  setTheme(t); store("aib.theme", t);
+};
+function showTab(id) {
+  document.querySelectorAll("section").forEach(x => x.classList.toggle("on", x.id === id));
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
+  store("aib.tab", id);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+showTab(document.getElementById(store("aib.tab") || "") ? store("aib.tab") : "status");
+
+async function freq() {
+  const r = await sh(`for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "\${p##*policy} $(cat $p/scaling_min_freq) $(cat $p/scaling_cur_freq)"; done
+    d=/sys/devices/system/cpu/bus_dcvs/DDR; [ -r $d/cur_freq ] && echo "DDR - $(cat $d/cur_freq)"`);
+  const box = document.getElementById("freq"); box.textContent = "";
+  box.append(el("div", "h", ""), el("div", "h", "min"), el("div", "h", "current"));
+  for (const l of r.out.trim().split("\n")) {
+    const [n, mn, cur] = l.split(" "); if (!n) continue;
+    box.append(el("div", "", n === "DDR" ? "DDR" : "CPU " + n), el("div", "", mn === "-" ? "–" : mhz(mn)), el("div", "", mhz(cur)));
+  }
+}
+
+async function load() {
+  conf = (await sh(`cat ${M}/flags.conf`)).out;
+  renderFlags(); renderColdstart();
+  await status(); await freq();
+}
+
+document.getElementById("master").onchange = async (e) => {
+  await sh(`settings put system oplus_hyper_mode_switch ${e.target.checked ? 1 : 0}`);
+  status();
+};
+document.getElementById("fb").onchange = async (e) => {
+  await sh(e.target.checked ? `touch ${M}/force_bind` : `rm -f ${M}/force_bind`);
+  document.getElementById("reboot").classList.add("on");
+};
+document.getElementById("open").onclick = () =>
+  sh(`am start -n 'com.android.settings/com.oplus.settings.OplusSettingsActivity$HyperModeSettingsActivity'`);
+document.getElementById("csSave").onclick = saveColdstart;
+
+load();
+setInterval(() => { if (!document.hidden && document.getElementById("status").classList.contains("on")) freq(); }, 2000);
+</script>
+</body>
+</html>

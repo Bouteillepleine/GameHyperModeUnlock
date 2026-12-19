@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  push:
+    branches: [ master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check scripts
+        run: for f in *.sh META-INF/com/google/android/update-binary; do sh -n "$f"; done
+      - name: Pack
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip=$(python3 build.py)
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver=$(sed -n 's/^version=//p' module.prop)
+            [ "$ver" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != module.prop $ver"; exit 1; }
+          fi
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: GameHyperModeUnlock
+          path: ${{ env.ZIP }}
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prev=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          { echo "## $GITHUB_REF_NAME"; echo; git log --format='- %s' ${prev:+$prev..}"$GITHUB_REF_NAME"; } > dist/changelog.md
+          gh release create "$GITHUB_REF_NAME" "$ZIP" dist/update.json dist/changelog.md \
+            --title "Game HyperMode Unlock for OnePlus $GITHUB_REF_NAME" --notes-file dist/changelog.md

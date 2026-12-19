@@ -1,0 +1,7 @@
+id=ai_boost
+name=Game HyperMode Unlock for OnePlus
+version=v1.0.0
+versionCode=10000
+author=XxxY
+description=Unlocks the hidden AI Boost (HyperMode) page and CN gaming extras: faster game starts, CPU/DDR floors while you play, bypass charging
+updateJson=https://github.com/Bouteillepleine/GameHyperModeUnlock/releases/latest/download/update.json
