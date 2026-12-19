@@ -54,8 +54,6 @@ Edit `flags.conf` in the module folder (`#` = off) and reboot, or use the module
 | [SUSFS](https://github.com/sidex15/susfs4ksu-module) | Bind mounts, hidden by SUSFS |
 | Neither | Bind mounts (visible to root detectors) |
 
-Touch `force_bind` in the module folder to use bind mounts even with NoMount.
-
 If the phone fails to boot twice in a row, the module turns its changes off on the next boot.
 
 ## License

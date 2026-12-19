@@ -54,8 +54,6 @@ AI Boost 位于 **设置 > 辅助功能与便捷工具 > 系统管理**。
 | [SUSFS](https://github.com/sidex15/susfs4ksu-module) | bind 挂载，由 SUSFS 隐藏 |
 | 都没有 | bind 挂载（root 检测可见） |
 
-在模块目录中创建 `force_bind` 文件，即使有 NoMount 也改用 bind 挂载。
-
 如果手机连续两次无法开机，模块会在下次开机时自动停用其修改。
 
 ## 许可证
