@@ -19,6 +19,14 @@
 
 AI Boost 位于 **设置 > 辅助功能与便捷工具 > 系统管理**。
 
+## 截图
+
+| **设置 › 系统管理** | **AI Boost 滑块** | **游戏专属内存** |
+|:---:|:---:|:---:|
+| <img src="screenshots/where.png" width="240"> | <img src="screenshots/aiboost.png" width="240"> | <img src="screenshots/game-memory.png" width="240"> |
+| **旁路充电** | **网页界面：状态** | **网页界面：开关** |
+| <img src="screenshots/bypass.png" width="240"> | <img src="screenshots/webui-status.png" width="240"> | <img src="screenshots/webui-flags.png" width="240"> |
+
 ## 安装
 
 1. 从 [Releases](../../releases/latest) 下载 zip。

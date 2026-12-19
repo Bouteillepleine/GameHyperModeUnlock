@@ -19,6 +19,14 @@ For OnePlus phones on **ColorOS / OxygenOS 16 and 17**, rooted with KernelSU, Ke
 
 AI Boost is in **Settings > Accessibility & convenience > System management**.
 
+## Screenshots
+
+| **Settings › System management** | **AI Boost sliders** | **Game memory** |
+|:---:|:---:|:---:|
+| <img src="screenshots/where.png" width="240"> | <img src="screenshots/aiboost.png" width="240"> | <img src="screenshots/game-memory.png" width="240"> |
+| **Bypass charging** | **Web page: Status** | **Web page: Flags** |
+| <img src="screenshots/bypass.png" width="240"> | <img src="screenshots/webui-status.png" width="240"> | <img src="screenshots/webui-flags.png" width="240"> |
+
 ## Install
 
 1. Download the zip from [Releases](../../releases/latest).
